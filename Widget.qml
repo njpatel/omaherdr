@@ -3,6 +3,7 @@ import QtQuick.Controls
 import Quickshell
 import Quickshell.Io
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 // Omaherdr: a bar icon and a TUI-style panel for every herdr you are attached
@@ -105,9 +106,9 @@ Panel {
   }
 
   // ---------------------------------------------------------------- theme
-  readonly property color fg: bar ? bar.foreground : Color.foreground
-  readonly property color urgent: bar ? bar.urgent : Color.urgent
-  readonly property color accent: Color.accent
+  readonly property color fg: bar ? bar.foreground : Commons.Color.foreground
+  readonly property color urgent: bar ? bar.urgent : Commons.Color.urgent
+  readonly property color accent: Commons.Color.accent
   readonly property color dim: Qt.rgba(fg.r, fg.g, fg.b, 0.45)
   readonly property color faint: Qt.rgba(fg.r, fg.g, fg.b, 0.22)
   readonly property color hilite: Qt.rgba(fg.r, fg.g, fg.b, 0.10)
@@ -120,7 +121,7 @@ Panel {
   readonly property color red: palette.bright_red || palette.red || urgent
   readonly property color yellow: palette.bright_yellow || palette.yellow || accent
   readonly property color green: palette.bright_green || palette.green || accent
-  readonly property color grey: Color.muted || dim
+  readonly property color grey: Commons.Color.muted || dim
 
   function rgbHex(value) {
     var channels = [value.r, value.g, value.b], text = "#"
@@ -131,7 +132,7 @@ Panel {
   readonly property var notificationStyle: ({
     glyph: String(barIcon).slice(0, 32),
     fontFamily: String(fontFamily).slice(0, 128),
-    background: rgbHex(Color.notifications.background),
+    background: rgbHex(Commons.Color.notifications.background),
     blocked: rgbHex(red),
     done: rgbHex(green),
     working: rgbHex(yellow),
@@ -791,7 +792,7 @@ Panel {
   // theme foreground on dark ones.
   function onColor(c) {
     var lum = 0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b
-    return lum > 0.45 ? Color.background : Color.foreground
+    return lum > 0.45 ? Commons.Color.background : Commons.Color.foreground
   }
   readonly property real pillHeight: Style.font.caption + Style.space(4)
 
